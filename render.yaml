@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: careflow-appointment-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev --workspace=server
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: '24'
+      - key: NODE_ENV
+        value: production
+      - key: PROXY_HOPS
+        value: '1'
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: SEED_DEMO
+        value: 'true'
